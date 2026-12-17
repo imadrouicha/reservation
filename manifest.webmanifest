@@ -1,0 +1,12 @@
+{
+  "name": "Imad Rouicha – Violoniste",
+  "short_name": "Imad Violoniste",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#123b2e",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
