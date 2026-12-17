@@ -20,22 +20,22 @@
 }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
-            color: #ffffff;
+            font-family: 'Inter', 'Avenir Next', sans-serif;
+            background: linear-gradient(135deg, #f6f4ef 0%, #eeece5 100%);
+            color: #24352f;
             overflow-x: hidden;
         }
 
         /* Premium Dark Theme with Gold Accents */
         :root {
-            --bg-dark: #0a0a0a;
-            --bg-card: #141414;
-            --bg-elevated: #1c1c1c;
-            --gold-primary: #d4af37;
-            --gold-secondary: #ffd700;
-            --gold-glow: rgba(212, 175, 55, 0.3);
-            --text-primary: #ffffff;
-            --text-secondary: #b3b3b3;
+            --bg-dark: #f6f4ef;
+            --bg-card: #ffffff;
+            --bg-elevated: #f0eee8;
+            --gold-primary: #315b4c;
+            --gold-secondary: #9a8060;
+            --gold-glow: rgba(49, 91, 76, 0.16);
+            --text-primary: #24352f;
+            --text-secondary: #737b73;
             --success: #00c853;
             --warning: #ff9800;
             --danger: #f44336;
@@ -85,10 +85,11 @@
 
         /* Glassmorphism Effects */
         .glass-card {
-            background: rgba(20, 20, 20, 0.8);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            border-radius: 20px;
+            border: 1px solid rgba(49, 91, 76, 0.13);
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(35, 49, 42, 0.045);
         }
 
         /* Buttons */
@@ -131,8 +132,8 @@
 
         /* Navigation */
         .nav-bar {
-            background: var(--bg-card);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            background: rgba(255, 255, 255, 0.94);
+            border-bottom: 1px solid rgba(49, 91, 76, 0.12);
             padding: 1rem 2rem;
             position: sticky;
             top: 0;
@@ -207,9 +208,10 @@
 
         .stat-card {
             background: var(--bg-card);
-            border-radius: 20px;
+            border-radius: 18px;
             padding: 1.5rem;
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            border: 1px solid rgba(49, 91, 76, 0.12);
+            box-shadow: 0 8px 24px rgba(35, 49, 42, 0.04);
             transition: all 0.3s ease;
         }
 
@@ -248,8 +250,9 @@
         }
 
         .calendar-day {
-            background: var(--bg-elevated);
-            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid rgba(49, 91, 76, 0.10);
+            border-radius: 14px;
             padding: 1rem;
             min-height: 100px;
             cursor: pointer;
@@ -325,10 +328,10 @@
         input, select, textarea {
             width: 100%;
             padding: 10px;
-            background: var(--bg-elevated);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 8px;
-            color: white;
+            background: #fbfaf7;
+            border: 1px solid rgba(49, 91, 76, 0.2);
+            border-radius: 10px;
+            color: #24352f;
             font-family: inherit;
         }
 
@@ -344,8 +347,9 @@
         }
 
         .booking-item {
-            background: var(--bg-elevated);
-            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid rgba(49, 91, 76, 0.10);
+            border-radius: 14px;
             padding: 1rem;
             display: flex;
             justify-content: space-between;
@@ -642,7 +646,7 @@
     document.getElementById('appContainer').classList.remove('active');
 }
     if (localStorage.getItem('djmorocco_loggedin') === 'true') {
-    currentUser = { name: "DJ Mimoun" };
+    currentUser = { name: "Imad Rouicha" };
     loadData();
     showDashboard();
 
@@ -1166,115 +1170,52 @@
     const lang = document.getElementById('contractLang').value;
 
     const contractHTML = lang === 'fr' ? `
-<div style="
-    padding:40px;
-    font-family:Arial,sans-serif;
-    color:#111;
-    background:white;
-    border:4px solid #d4af37;
-    border-radius:12px;
-">
-
-    <div style="text-align:center; margin-bottom:30px;">
-        <h1 style="margin:0; color:#d4af37;">DJ MIMOUN</h1>
-        <h2 style="margin:10px 0;">CONTRAT DE PRESTATION DJ</h2>
-        <p style="color:#666;">Contrat professionnel de réservation événementielle</p>
+<div style="padding:42px; font-family:Georgia,'Times New Roman',serif; color:#283a33; background:#fffefa; border:1px solid #d9dfd8; border-radius:4px; max-width:850px;">
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:20px; border-bottom:2px solid #315b4c; padding-bottom:22px; margin-bottom:28px;">
+    <div>
+      <div style="font-family:Arial,sans-serif; letter-spacing:3px; text-transform:uppercase; font-size:12px; color:#8b7658;">Prestation musicale</div>
+      <h1 style="margin:8px 0 4px; font-size:29px; letter-spacing:1px; color:#315b4c;">IMAD ROUICHA</h1>
+      <div style="font-family:Arial,sans-serif; font-size:13px; color:#68766e; letter-spacing:1.5px;">VIOLONISTE</div>
     </div>
-
-    <hr>
-
-    <h3 style="color:#d4af37;">INFORMATIONS CLIENT</h3>
-    <p><strong>Nom du client :</strong> ${booking.clientName}</p>
-    <p><strong>Téléphone :</strong> ${booking.clientPhone}</p>
-
-    <h3 style="color:#d4af37;">DÉTAILS DE L'ÉVÉNEMENT</h3>
-    <p><strong>Type d’événement :</strong> ${booking.eventType}</p>
-    <p><strong>Date :</strong> ${booking.eventDate}</p>
-    <p><strong>Salle de fête :</strong> ${booking.venue}</p>
-    <p><strong>Ville :</strong> ${booking.city}</p>
-
-    <h3 style="color:#d4af37;">CONDITIONS FINANCIÈRES</h3>
-    <div style="background:#f7f7f7; padding:20px; border-radius:10px;">
-        <p><strong>Montant total :</strong> ${booking.totalPrice} MAD</p>
-        <p><strong>Acompte versé :</strong> ${booking.deposit} MAD</p>
-        <p><strong>Reste à payer :</strong> ${booking.totalPrice - booking.deposit} MAD</p>
-    </div>
-
-    <h3 style="color:#d4af37;">CONDITIONS</h3>
-    <p>
-        La réservation est confirmée après paiement de l’acompte.
-        En cas d’annulation par le client, l’acompte n’est pas remboursable.
-    </p>
-
-    <div style="margin-top:60px; display:flex; justify-content:space-between;">
-        <div>
-            <p><strong>Signature Client</strong></p>
-            <br><br>
-            ______________________
-        </div>
-
-        <div>
-            <p><strong>Signature DJ Mimoun</strong></p>
-            <br><br>
-            ______________________
-        </div>
-    </div>
+    <div style="text-align:right; font-family:Arial,sans-serif; font-size:11px; color:#8a918b;">DOCUMENT DE RÉSERVATION<br><strong style="display:block; color:#315b4c; font-size:13px; margin-top:5px;">CONFIRMATION</strong></div>
+  </div>
+  <h2 style="font-family:Arial,sans-serif; text-align:center; font-size:21px; letter-spacing:1.2px; margin:0 0 8px; color:#283a33;">CONFIRMATION DE RÉSERVATION</h2>
+  <p style="text-align:center; color:#8b7658; font-family:Arial,sans-serif; font-size:12px; margin:0 0 30px;">Animation musicale au violon</p>
+  <h3 style="font-family:Arial,sans-serif; font-size:12px; letter-spacing:1px; color:#315b4c; border-bottom:1px solid #e4e8e2; padding-bottom:8px;">INFORMATIONS DU CLIENT</h3>
+  <p><strong>Nom du client :</strong> ${booking.clientName}</p><p><strong>Téléphone :</strong> ${booking.clientPhone}</p>
+  <h3 style="font-family:Arial,sans-serif; font-size:12px; letter-spacing:1px; color:#315b4c; border-bottom:1px solid #e4e8e2; padding-bottom:8px; margin-top:25px;">DÉTAILS DE L'ÉVÉNEMENT</h3>
+  <p><strong>Type d’événement :</strong> ${booking.eventType}</p><p><strong>Date :</strong> ${booking.eventDate}</p><p><strong>Salle :</strong> ${booking.venue || '—'}</p><p><strong>Ville :</strong> ${booking.city}</p>
+  <h3 style="font-family:Arial,sans-serif; font-size:12px; letter-spacing:1px; color:#315b4c; border-bottom:1px solid #e4e8e2; padding-bottom:8px; margin-top:25px;">RÉCAPITULATIF FINANCIER</h3>
+  <div style="background:#f3f5f1; border-left:3px solid #315b4c; padding:15px 20px; margin-top:12px; font-family:Arial,sans-serif; font-size:14px;">
+    <p style="margin:7px 0;"><strong>Montant total :</strong> ${booking.totalPrice} MAD</p><p style="margin:7px 0;"><strong>Acompte versé :</strong> ${booking.deposit || 0} MAD</p><p style="margin:7px 0; font-size:16px; color:#315b4c;"><strong>Solde restant :</strong> ${(booking.totalPrice || 0) - (booking.deposit || 0)} MAD</p>
+  </div>
+  <h3 style="font-family:Arial,sans-serif; font-size:12px; letter-spacing:1px; color:#315b4c; border-bottom:1px solid #e4e8e2; padding-bottom:8px; margin-top:25px;">CONDITIONS DE RÉSERVATION</h3>
+  <p style="font-size:13px; line-height:1.7;">La réservation est considérée comme confirmée après versement de l’acompte convenu. Le solde restant est à régler selon les modalités convenues entre les deux parties.</p>
+  <div style="display:flex; justify-content:space-between; gap:30px; margin-top:55px; font-family:Arial,sans-serif; font-size:12px;">
+    <div style="width:45%;"><strong>Signature du client</strong><div style="border-bottom:1px solid #aeb8af; margin-top:55px;"></div></div>
+    <div style="width:45%;"><strong>Imad Rouicha — Violoniste</strong><div style="border-bottom:1px solid #aeb8af; margin-top:55px;"></div></div>
+  </div>
+  <div style="text-align:center; margin-top:30px; padding-top:12px; border-top:1px solid #e4e8e2; font-family:Arial,sans-serif; font-size:10px; color:#929b93; letter-spacing:1px;">IMAD ROUICHA · VIOLONISTE</div>
 </div>
 ` : `
-<div style="
-    padding:40px;
-    font-family:Arial,sans-serif;
-    color:#111;
-    background:white;
-    border:4px solid #d4af37;
-    border-radius:12px;
-    direction:rtl;
-">
-
-    <div style="text-align:center; margin-bottom:30px;">
-        <h1 style="margin:0; color:#d4af37;">DJ MIMOUN</h1>
-        <h2 style="margin:10px 0;">عقد تقديم خدمات DJ</h2>
-        <p style="color:#666;">عقد احترافي لحجز المناسبات</p>
-    </div>
-
-    <hr>
-
-    <h3 style="color:#d4af37;">معلومات العميل</h3>
-    <p><strong>اسم العميل:</strong> ${booking.clientName}</p>
-    <p><strong>الهاتف:</strong> ${booking.clientPhone}</p>
-
-    <h3 style="color:#d4af37;">تفاصيل المناسبة</h3>
-    <p><strong>نوع المناسبة:</strong> ${booking.eventType}</p>
-    <p><strong>التاريخ:</strong> ${booking.eventDate}</p>
-    <p><strong>قاعة الحفلات:</strong> ${booking.venue}</p>
-    <p><strong>المدينة:</strong> ${booking.city}</p>
-
-    <h3 style="color:#d4af37;">الشروط المالية</h3>
-    <div style="background:#f7f7f7; padding:20px; border-radius:10px;">
-        <p><strong>المبلغ الإجمالي:</strong> ${booking.totalPrice} MAD</p>
-        <p><strong>العربون:</strong> ${booking.deposit} MAD</p>
-        <p><strong>المبلغ المتبقي:</strong> ${booking.totalPrice - booking.deposit} MAD</p>
-    </div>
-
-    <h3 style="color:#d4af37;">الشروط</h3>
-    <p>
-        يتم تأكيد الحجز بعد دفع العربون.
-        في حالة الإلغاء من طرف العميل، العربون غير قابل للاسترجاع.
-    </p>
-
-    <div style="margin-top:60px; display:flex; justify-content:space-between;">
-        <div>
-            <p><strong>توقيع العميل</strong></p>
-            <br><br>
-            ______________________
-        </div>
-
-        <div>
-            <p><strong>توقيع DJ Mimoun</strong></p>
-            <br><br>
-            ______________________
-        </div>
-    </div>
+<div style="padding:38px; font-family:Arial,sans-serif; color:#283a33; background:#fffefa; border:1px solid #d9dfd8; border-radius:4px; direction:rtl;">
+  <div style="text-align:center; border-bottom:2px solid #315b4c; padding-bottom:20px; margin-bottom:25px;">
+    <div style="font-size:13px; color:#8b7658; letter-spacing:2px;">عازف الكمان</div>
+    <h1 style="margin:8px 0; color:#315b4c; font-size:27px;">عماد رويشة</h1>
+    <div style="font-size:13px; color:#68766e;">VIOLONISTE</div>
+  </div>
+  <h2 style="text-align:center; font-size:22px; color:#283a33;">تأكيد الحجز</h2>
+  <p style="text-align:center; color:#8b7658; margin-bottom:28px;">خدمة التنشيط الموسيقي بالكمان</p>
+  <h3 style="color:#315b4c; border-bottom:1px solid #e4e8e2; padding-bottom:8px;">معلومات الزبون</h3>
+  <p><strong>اسم الزبون:</strong> ${booking.clientName}</p><p><strong>الهاتف:</strong> ${booking.clientPhone}</p>
+  <h3 style="color:#315b4c; border-bottom:1px solid #e4e8e2; padding-bottom:8px; margin-top:22px;">تفاصيل المناسبة</h3>
+  <p><strong>نوع المناسبة:</strong> ${booking.eventType}</p><p><strong>التاريخ:</strong> ${booking.eventDate}</p><p><strong>قاعة الحفلات:</strong> ${booking.venue || '—'}</p><p><strong>المدينة:</strong> ${booking.city}</p>
+  <h3 style="color:#315b4c; border-bottom:1px solid #e4e8e2; padding-bottom:8px; margin-top:22px;">التفاصيل المالية</h3>
+  <div style="background:#f3f5f1; border-right:3px solid #315b4c; padding:14px 18px;"><p><strong>الثمن الإجمالي:</strong> ${booking.totalPrice} MAD</p><p><strong>العربون المؤدى:</strong> ${booking.deposit || 0} MAD</p><p style="color:#315b4c; font-size:17px;"><strong>المبلغ المتبقي:</strong> ${(booking.totalPrice || 0) - (booking.deposit || 0)} MAD</p></div>
+  <h3 style="color:#315b4c; border-bottom:1px solid #e4e8e2; padding-bottom:8px; margin-top:22px;">شروط الحجز</h3>
+  <p style="line-height:1.9;">يتم تأكيد الحجز بعد أداء العربون المتفق عليه، ويؤدى المبلغ المتبقي حسب الاتفاق بين الطرفين.</p>
+  <div style="display:flex; justify-content:space-between; gap:25px; margin-top:50px;"><div style="width:45%;"><strong>توقيع الزبون</strong><div style="border-bottom:1px solid #aeb8af; margin-top:50px;"></div></div><div style="width:45%;"><strong>عماد رويشة — عازف الكمان</strong><div style="border-bottom:1px solid #aeb8af; margin-top:50px;"></div></div></div>
+  <div style="text-align:center; margin-top:28px; padding-top:12px; border-top:1px solid #e4e8e2; color:#929b93; font-size:10px;">عماد رويشة · عازف الكمان</div>
 </div>
 `;
 
@@ -1284,7 +1225,7 @@
 
     html2pdf()
         .from(element)
-        .save(`contract-${booking.clientName}.pdf`);
+        .save(`confirmation-reservation-${booking.clientName}.pdf`);
 });
         }
         
